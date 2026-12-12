@@ -6,7 +6,7 @@
   <link rel="canonical" href="https://xiang-xia.github.io/Get-Microsoft-Rewards-Docs/">
   <!-- 在线安装入口：Gitee main 分支的原始脚本文件。 -->
   <meta name="rewards-install-url" content="https://gitee.com/personal_work/get-microsoft-rewards/raw/main/GetMicrosoftRewards.reviewed.user.js">
-  <meta name="description" content="Rewards 浏览器助手 1.3.0 使用手册：一键安装、开发者模式设置、查看积分、App 授权、任务控制与常见问题。">
+  <meta name="description" content="Rewards 浏览器助手 1.3.1 使用手册：一键安装、开发者模式设置、查看积分、App 授权、任务控制与常见问题。">
   <title>使用手册 · 浏览器 Get Microsoft Rewards</title>
   <style>
     :root{color-scheme:light;--ink:#173b39;--muted:#566b69;--line:#dce5e0;--paper:#fafbf8;--green:#146c59;--soft:#edf5ef;--amber:#79501a}
@@ -32,12 +32,12 @@
     <nav aria-label="章节目录">
       <a href="#start"><span>01</span>开始之前</a><a href="#install"><span>02</span>安装与首次打开</a><a href="#data"><span>03</span>查看积分与进度</a><a href="#auth"><span>04</span>App 账号授权</a><a href="#tasks"><span>05</span>设置与任务控制</a><a href="#backup"><span>06</span>备份、更新与卸载</a><a href="#faq"><span>07</span>常见问题</a><a href="#support"><span>08</span>反馈与帮助</a>
     </nav>
-    <div class="sidebar-footer">版本 1.3.0 · 2026.12.12<br>在线手册 · 支持打印保存<br><a href="https://github.com/xiang-xia/Get-Microsoft-Rewards-Docs">文档仓库 ↗</a></div>
+    <div class="sidebar-footer">版本 1.3.1 · 2026.12.12<br>在线手册 · 支持打印保存<br><a href="https://github.com/xiang-xia/Get-Microsoft-Rewards-Docs">文档仓库 ↗</a></div>
   </aside>
   <main id="main">
     <div class="topline" id="top"><span>浏览器工具 / 使用手册</span><button class="print" id="print-button" type="button">打印 / 保存为 PDF</button></div>
     <header class="hero">
-      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>GET MICROSOFT REWARDS / V1.3.0</div>
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>GET MICROSOFT REWARDS / V1.3.1</div>
       <h1>查看积分，管理任务。<br>按需启动你的助手。</h1>
       <p class="lead">在必应页面展开一个面板，查看网页与 App 进度，手动启动任务，随时暂停或停止。从下面的三步安装开始。</p>
       <div class="chips"><span class="chip">手动启动</span><span class="chip">概览 / 设置</span><span class="chip">授权保存在本地</span></div>
@@ -77,7 +77,7 @@
       <p>进入 <strong>Tampermonkey → 详情</strong>，确认扩展已启用；若有<strong>“允许用户脚本”</strong>开关，请开启，并允许扩展访问 <code>https://cn.bing.com/</code>。不同浏览器版本的开关名称和位置可能略有差异，以实际页面为准。</p>
       <div class="note warn"><strong>这里开启的是浏览器扩展管理页的模式，不是 F12 开发者工具。</strong>修改权限后请重新加载必应页面；安装了扩展但没有开启相关权限，脚本仍可能无法运行。</div>
       <h3>第二步：安装脚本</h3>
-      <p>点击下面的按钮，在 Tampermonkey 安装页确认名称为“Get Microsoft Rewards — 自动化助手1.3”、版本为 1.3.0，核对权限后点击安装。安装需要你在扩展中确认。</p>
+      <p>点击下面的按钮，在 Tampermonkey 安装页确认名称为“Get Microsoft Rewards — 自动化助手1.3”、版本为 1.3.1，核对权限后点击安装。安装需要你在扩展中确认。</p>
       <div class="install-actions"><a data-install-script class="install-primary" href="https://gitee.com/personal_work/get-microsoft-rewards/raw/main/GetMicrosoftRewards.reviewed.user.js" target="_blank" rel="noopener noreferrer" aria-describedby="install-status">一键安装脚本 ↗</a><a class="install-secondary" href="#manual-install">没有弹出安装页？</a></div>
       <h3 id="manual-install">没有弹出安装页？手动复制安装</h3>
       <ol class="steps">
@@ -168,7 +168,7 @@
     <section class="section" id="support">
       <div class="section-tag">08 / 支持</div><h2>提供足够信息，保留自己的凭据</h2>
       <p>向维护者反馈时，可复制下面的格式填写。只提供必要的错误文字，截图前遮挡账号信息和敏感地址。</p>
-      <div class="feedback">脚本版本：1.3.0
+      <div class="feedback">脚本版本：1.3.1
 浏览器名称与版本：
 Tampermonkey 版本：
 页面域名：cn.bing.com
@@ -179,7 +179,7 @@ Rewards 官网是否正常显示积分：是 / 否</div>
       <p class="small">不要填写密码、Cookie、完整授权回调、授权码或令牌。售后无需接管你的微软账号。</p>
       <p class="small">使用与分发相关信息见 <a href="https://gitee.com/personal_work/get-microsoft-rewards/blob/main/LICENSE">LICENSE</a> 和 <a href="https://gitee.com/personal_work/get-microsoft-rewards/blob/main/NOTICE.md">NOTICE</a>。安装帮助与维护范围以双方事先约定为准。</p>
     </section>
-    <footer class="foot"><span>浏览器 · Get Microsoft Rewards<br>使用手册 1.3.0 / 更新于 2026-12-12</span><a href="#top">返回顶部 ↑</a></footer>
+    <footer class="foot"><span>浏览器 · Get Microsoft Rewards<br>使用手册 1.3.1 / 更新于 2026-12-12</span><a href="#top">返回顶部 ↑</a></footer>
   </main>
 </div>
 <script>
