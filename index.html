@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://xiang-xia.github.io/Get-Microsoft-Rewards-Docs/">
+  <!-- 在线安装入口：Gitee main 分支的原始脚本文件。 -->
+  <meta name="rewards-install-url" content="https://gitee.com/personal_work/get-microsoft-rewards/raw/main/GetMicrosoftRewards.reviewed.user.js">
+  <meta name="description" content="Rewards 浏览器助手 1.3.0 使用手册：一键安装、开发者模式设置、查看积分、App 授权、任务控制与常见问题。">
+  <title>使用手册 · 浏览器 Get Microsoft Rewards</title>
+  <style>
+    :root{color-scheme:light;--ink:#173b39;--muted:#566b69;--line:#dce5e0;--paper:#fafbf8;--green:#146c59;--soft:#edf5ef;--amber:#79501a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}a{color:var(--green);text-underline-offset:4px}a:hover{color:#084d3e}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d79730;outline-offset:4px}button{font:inherit;cursor:pointer}code{font: .9em/1.6 ui-monospace,Consolas,monospace;background:#edf1ed;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}p{margin:0 0 16px}h1,h2,h3{line-height:1.35;letter-spacing:-.03em}h1{font-size:clamp(32px,4vw,50px);margin:16px 0 20px}h2{font-size:28px;margin:0 0 22px}h3{font-size:19px;margin:22px 0 10px}ul,ol{padding-left:24px}li{margin:8px 0}strong{font-weight:650}.skip{position:absolute;top:-100px;left:20px;padding:12px;background:white;z-index:5}.skip:focus{top:10px}
+    .layout{max-width:1390px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;padding:40px 26px;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:auto}.brand{font-size:14px;display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);font-weight:700;line-height:1.5}.mark{flex-shrink:0;display:grid;grid-template-columns:repeat(2,10px);gap:3px;padding:11px;background:var(--green);border-radius:12px}.mark i{display:block;width:10px;height:10px;background:#f7f2dc;border-radius:2px}.brand small{display:block;font-size:10px;font-weight:400;color:var(--muted)}.nav-label{margin:42px 0 12px;font-size:12px;letter-spacing:.15em;color:var(--muted)}nav a{display:flex;gap:13px;padding:8px 9px;text-decoration:none;border-radius:7px;color:#3c5854;font-size:14px}nav a:hover{background:var(--soft)}nav span{font-size:12px;color:#6f847e;align-self:center}.sidebar-footer{margin-top:auto;padding-top:32px;color:var(--muted);font-size:12px}.sidebar-footer a{display:inline-block;margin-top:8px}
+    main{padding:48px clamp(24px,5vw,76px) 32px;min-width:0}.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.04em}.print{border:1px solid #cbd8cf;border-radius:7px;padding:6px 12px;background:transparent;color:var(--ink);font-size:13px}.hero{padding:35px 0 30px;border-bottom:1px solid var(--line)}.eyebrow{display:flex;gap:9px;align-items:center;font-size:12px;letter-spacing:.13em;color:var(--green);font-weight:650}.dot{width:7px;height:7px;background:var(--green);border-radius:50%}.lead{font-size:18px;color:var(--muted);max-width:670px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.chip{border:1px solid var(--line);border-radius:30px;padding:4px 12px;font-size:12px;background:white}.hero-note{font-size:13px;color:var(--muted);margin:0}.entry{background:var(--ink);color:#f3f8ef;border-radius:12px;padding:20px 24px;margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:14px}.entry a{color:#fff;font-weight:600;font-size:20px;text-decoration:none}.entry small{display:block;color:#bed5c9;font-size:12px}.entry .arrow{font-size:26px;color:#d4e8bc}.section{padding:40px 0;border-bottom:1px solid var(--line)}.section-tag{font-size:12px;color:var(--green);font-weight:650;letter-spacing:.14em;margin-bottom:10px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}.card{border:1px solid var(--line);border-radius:10px;padding:20px;background:white}.card h3{margin:8px 0 10px;font-size:17px}.card p{font-size:14px;color:var(--muted);margin:0}.card .num{font-size:12px;font-weight:700;color:var(--green)}.note{padding:17px 20px;background:var(--soft);border-left:3px solid var(--green);border-radius:0 8px 8px 0;margin:20px 0;font-size:14px}.note p:last-child{margin:0}.note.warn{background:#faf3e4;border-color:#bd8735;color:#644820}.steps{list-style:none;padding:0;counter-reset:step}.steps>li{counter-increment:step;position:relative;padding:0 0 22px 47px;margin:0}.steps>li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:2px;width:29px;height:29px;display:grid;place-items:center;font-size:12px;line-height:1;background:var(--soft);border:1px solid var(--line);border-radius:50%;color:var(--green);font-weight:700}.steps strong{display:block;margin-bottom:5px}.steps p{font-size:15px;color:var(--muted);margin:0}.route{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0;padding:18px;border:1px dashed #adc7ba;border-radius:10px;font-size:14px}.route b{background:white;border:1px solid var(--line);padding:4px 10px;border-radius:6px;font-weight:500}.route span{color:#6c8678}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;margin:18px 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th{background:#eef3ee;color:#36534b;font-weight:600}th,td{padding:13px 16px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}tr:last-child td{border-bottom:0}td:first-child{width:28%;font-weight:600}details{border:1px solid var(--line);background:white;border-radius:9px;margin:12px 0;padding:0 18px}summary{cursor:pointer;font-weight:600;font-size:15px;padding:16px 0}details>div{padding:0 0 18px;font-size:14px;color:var(--muted)}details p:last-child{margin:0}.feedback{background:#f0f3ef;border:1px solid var(--line);border-radius:8px;padding:18px;font:13px/1.9 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.foot{display:flex;justify-content:space-between;gap:20px;padding:25px 0;font-size:12px;color:var(--muted)}.small{font-size:13px;color:var(--muted)}
+    .install-box{margin:24px 0;padding:22px;background:white;border:1px solid var(--line);border-radius:12px}.install-box h3{margin:0 0 8px}.install-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0}.install-primary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:var(--green);color:white;border:1px solid var(--green);border-radius:9px;padding:9px 20px;text-decoration:none;font-weight:600}.install-primary:hover{background:#0b5545;color:white}.install-secondary{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;font-size:14px}.install-box .small{margin:0}.install-status{margin-top:10px!important;overflow-wrap:anywhere}
+    @media(max-width:1000px){.layout{grid-template-columns:215px minmax(0,1fr)}.sidebar{padding:30px 18px}main{padding:30px}.cards{grid-template-columns:1fr}.card{padding:16px}.card h3{display:inline;margin-left:10px}.card p{margin-top:8px}}
+    @media(max-width:700px){html{scroll-padding-top:16px}.layout{display:block}.sidebar{position:static;height:auto;padding:20px;border-right:0;border-bottom:1px solid var(--line)}.nav-label,.sidebar-footer{display:none}nav{display:flex;gap:4px;overflow-x:auto;margin-top:16px;padding:2px 2px 8px}nav a{flex-shrink:0;font-size:13px;padding:6px 9px}nav span{display:none}main{padding:22px 20px}.topline{font-size:11px}.hero{padding-top:28px}.section{padding:30px 0}h2{font-size:24px}.lead{font-size:16px}.entry{padding:17px}.entry a{font-size:18px}.cards{gap:9px}.foot{display:block}.foot a{display:inline-block;margin-top:10px}th,td{padding:10px;font-size:13px}td:first-child{width:32%}.steps>li{padding-left:40px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{html{scroll-behavior:auto}body{background:white;font-size:11pt;color:#111}.layout{display:block}.sidebar,.print,.skip,.arrow{display:none}main{padding:0;max-width:none}.hero{padding:12px 0}.topline{font-size:10pt}h1{font-size:28pt}h2{font-size:19pt}.section{padding:20px 0}.entry{background:white;border:1px solid #aaa;color:#111}.entry a,.entry small{color:#111}.cards{grid-template-columns:repeat(3,1fr)}.card,.note,.route,tr{break-inside:avoid}h2,h3{break-after:avoid}a{color:#111}.section-tag{color:#333}details{break-inside:avoid}.foot{display:block}@page{size:A4;margin:16mm}}
+    .entry>div{min-width:0}.entry .entry-url{overflow-wrap:anywhere}.entry a.entry-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0;min-height:46px;padding:9px 18px;border:1px solid #d4e8bc;border-radius:9px;background:#d4e8bc;color:var(--ink);font-size:14px;white-space:nowrap}.entry a.entry-button:hover{background:#e3efce;border-color:#e3efce}
+    @media(max-width:600px){.entry{flex-direction:column;align-items:flex-start;gap:16px}}
+    @media print{.entry a.entry-button{display:none}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">跳转到正文</a>
+<div class="layout">
+  <aside class="sidebar" aria-label="手册导航">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Rewards 浏览器助手<small>GET MICROSOFT REWARDS</small></span></a>
+    <p class="nav-label">使用指南 / CONTENTS</p>
+    <nav aria-label="章节目录">
+      <a href="#start"><span>01</span>开始之前</a><a href="#install"><span>02</span>安装与首次打开</a><a href="#data"><span>03</span>查看积分与进度</a><a href="#auth"><span>04</span>App 账号授权</a><a href="#tasks"><span>05</span>设置与任务控制</a><a href="#backup"><span>06</span>备份、更新与卸载</a><a href="#faq"><span>07</span>常见问题</a><a href="#support"><span>08</span>反馈与帮助</a>
+    </nav>
+    <div class="sidebar-footer">版本 1.3.0 · 2026.12.12<br>在线手册 · 支持打印保存<br><a href="https://github.com/xiang-xia/Get-Microsoft-Rewards-Docs">文档仓库 ↗</a></div>
+  </aside>
+  <main id="main">
+    <div class="topline" id="top"><span>浏览器工具 / 使用手册</span><button class="print" id="print-button" type="button">打印 / 保存为 PDF</button></div>
+    <header class="hero">
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>GET MICROSOFT REWARDS / V1.3.0</div>
+      <h1>查看积分，管理任务。<br>按需启动你的助手。</h1>
+      <p class="lead">在必应页面展开一个面板，查看网页与 App 进度，手动启动任务，随时暂停或停止。从下面的三步安装开始。</p>
+      <div class="chips"><span class="chip">手动启动</span><span class="chip">概览 / 设置</span><span class="chip">授权保存在本地</span></div>
+      <p class="hero-note">本工具与微软无隶属关系。不保证计分、收益或账号不受限制；手机“搜索以赚取 60 分”尚未支持自动执行。</p>
+      <div class="install-box" aria-labelledby="install-title">
+        <h3 id="install-title">已安装 Tampermonkey（篡改猴）？</h3>
+        <p class="small">确认开发者模式及用户脚本权限已开启，即可直接安装助手。</p>
+        <div class="install-actions">
+          <a id="install-script" data-install-script class="install-primary" href="https://gitee.com/personal_work/get-microsoft-rewards/raw/main/GetMicrosoftRewards.reviewed.user.js" target="_blank" rel="noopener noreferrer" aria-describedby="install-status">一键安装脚本 ↗</a>
+          <a class="install-secondary" href="#install">还没安装？查看完整教程</a>
+        </div>
+        <p id="install-status" class="small install-status" role="status">需要联网，并在 Tampermonkey 中确认安装。</p>
+        <p class="small">安装没有弹窗？<a href="#manual-install">查看手动安装</a> · 已有旧版？<a href="#backup">查看更新方法</a></p>
+      </div>
+      <div class="entry"><div><small>安装完成后打开必应，点击左下角礼盒</small><a class="entry-url" href="https://cn.bing.com/" target="_blank" rel="noopener noreferrer">https://cn.bing.com/</a></div><a class="entry-button" href="https://cn.bing.com/" target="_blank" rel="noopener noreferrer">打开必应 <span aria-hidden="true">↗</span></a></div>
+    </header>
+
+    <section class="section" id="start">
+      <div class="section-tag">01 / 准备</div><h2>开始之前</h2>
+      <div class="cards">
+        <article class="card"><span class="num">浏览器</span><h3>桌面 Chrome / Edge</h3><p>建议使用近期版本和普通浏览窗口。其他浏览器、手机浏览器及所有地区组合未完整验证。</p></article>
+        <article class="card"><span class="num">扩展</span><h3>Tampermonkey</h3><p>安装并启用，开启扩展管理页的开发者模式，并检查“允许用户脚本”和站点访问权限。</p></article>
+        <article class="card"><span class="num">账号</span><h3>自己的微软账号</h3><p>先确认 Rewards 官网可正常显示账号信息。卖家无需获取你的密码或授权凭据。</p></article>
+      </div>
+      <p>本手册可在线阅读，也可使用右上角按钮打印或保存为 PDF。安装扩展、读取积分和使用任务需要联网；页面没有统计脚本、在线字体或外部图片。</p>
+      <div class="note"><strong>默认状态：</strong>只读关闭，四类任务开关开启，自动刷新关闭。页面加载只查询一次数据；点击任务卡片或“开始已选任务”才会执行。保存设置、导入配置和升级都不会启动任务。</div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="section-tag">02 / 安装</div><h2>安装与首次打开</h2>
+      <h3 id="developer-mode">第一步：安装扩展，开启开发者模式</h3>
+      <p>从 <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener noreferrer">Tampermonkey 官网</a>安装对应浏览器的扩展，再复制下面的地址到浏览器地址栏并回车。</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">浏览器</th><th scope="col">扩展管理页</th><th scope="col">开启的选项</th></tr></thead><tbody>
+        <tr><td>Chrome</td><td><code>chrome://extensions/</code></td><td>页面右上角“开发者模式”</td></tr>
+        <tr><td>Edge</td><td><code>edge://extensions/</code></td><td>扩展管理页“开发人员模式”</td></tr>
+      </tbody></table></div>
+      <p>进入 <strong>Tampermonkey → 详情</strong>，确认扩展已启用；若有<strong>“允许用户脚本”</strong>开关，请开启，并允许扩展访问 <code>https://cn.bing.com/</code>。不同浏览器版本的开关名称和位置可能略有差异，以实际页面为准。</p>
+      <div class="note warn"><strong>这里开启的是浏览器扩展管理页的模式，不是 F12 开发者工具。</strong>修改权限后请重新加载必应页面；安装了扩展但没有开启相关权限，脚本仍可能无法运行。</div>
+      <h3>第二步：安装脚本</h3>
+      <p>点击下面的按钮，在 Tampermonkey 安装页确认名称为“Get Microsoft Rewards — 自动化助手1.3”、版本为 1.3.0，核对权限后点击安装。安装需要你在扩展中确认。</p>
+      <div class="install-actions"><a data-install-script class="install-primary" href="https://gitee.com/personal_work/get-microsoft-rewards/raw/main/GetMicrosoftRewards.reviewed.user.js" target="_blank" rel="noopener noreferrer" aria-describedby="install-status">一键安装脚本 ↗</a><a class="install-secondary" href="#manual-install">没有弹出安装页？</a></div>
+      <h3 id="manual-install">没有弹出安装页？手动复制安装</h3>
+      <ol class="steps">
+        <li><strong>复制完整主脚本</strong><p>在你获得的脚本安装包中找到 <code>GetMicrosoftRewards.reviewed.user.js</code>，用文本编辑器打开并复制全文。不要复制网页导航或 Markdown 代码围栏。</p></li>
+        <li><strong>新建脚本并保存</strong><p>进入 Tampermonkey 管理面板 → 新建脚本，删除默认模板后粘贴，按 Ctrl + S 保存。确认脚本已启用，并禁用旧版和重复副本。</p></li>
+      </ol>
+      <p class="small">在线安装取决于 Gitee 原始文件是否可访问。若遇到 HTTP 403、下载文件或只显示源码，请使用手动安装。已有版本请查看“备份、更新与卸载”，在原条目内更新，避免重复安装。</p>
+      <h3>第三步：登录账号，点击左下角礼盒</h3>
+      <p>在同一浏览器登录 <a href="https://rewards.bing.com/dashboard" target="_blank" rel="noopener noreferrer">Rewards 官网</a>，确认能看到账号积分，再打开或刷新 <a href="https://cn.bing.com/" target="_blank" rel="noopener noreferrer">cn.bing.com</a>，点击左下角礼盒。在“概览”查看数据来源，点击“刷新”重新读取。没有礼盒时，可从 Tampermonkey 的本脚本菜单选择“显示 Rewards 面板”。</p>
+      <div class="route" aria-label="安装操作路径"><b>安装 Tampermonkey</b><span>→</span><b>开启开发者模式</b><span>→</span><b>安装脚本</b><span>→</span><b>cn.bing.com 礼盒</b></div>
+      <div class="note">本版只在 <strong>cn.bing.com</strong> 显示面板。www.bing.com 和 rewards.bing.com 没有礼盒是预期行为；Rewards 官网仍是核对账号和积分的入口。</div>
+    </section>
+
+    <section class="section" id="data">
+      <div class="section-tag">03 / 查看</div><h2>读懂积分与进度</h2>
+      <p>“概览”显示积分卡片、进度和任务。点击积分旁的“刷新”重新读取数据。“设置”用于管理任务、连接 App 和配置备份；设备额度折叠在“设备额度与手机任务”，日志及检查按钮在“运行记录与诊断”。</p>
+      <p>首次加载优先读取网页；网页不可用且已有 App 授权时，可能切换为 App 数据。留意积分下方的来源文字，避免把两个账号或两类任务混在一起。</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">面板信息</th><th scope="col">如何理解</th></tr></thead><tbody>
+        <tr><td>网页登录账号</td><td>使用当前浏览器的网页登录会话。可用字段以官网实际返回为准。</td></tr>
+        <tr><td>App 授权账号</td><td>使用你授权时选择的账号，可能与网页账号不同。App 数据不能替代网页搜索进度。</td></tr>
+        <tr><td>官网搜索次数</td><td>例如 1/1，表示官网返回的次数。新版接口未区分设备时，不能把它换算成 PC 或手机积分。</td></tr>
+        <tr><td>电脑 / 移动搜索</td><td>仅在接口提供明确额度时显示；“未提供额度”不等于已经完成或账号一定异常。</td></tr>
+        <tr><td>手机 App 搜索</td><td>当前未支持自动执行。手机 Bing 中“搜索以赚取 9/60”等进度应在手机核对。</td></tr>
+        <tr><td>已尝试 / 尚未确认</td><td>请求或链接处理过，但没有足够的服务端完成证据；不能当作已经拿到积分。</td></tr>
+      </tbody></table></div>
+      <h3>“检查 App 搜索（只读）”有什么用？</h3>
+      <p>通过已有 App 授权查询任务编号及原始进度，供排查手机任务线索。编号包含 search/query 仅是候选提示；按钮不会自动搜索或提交任务，也不把原始数值猜成积分。</p>
+      <p class="small">关闭面板可点击右上角 ×，或按 Escape。启用自动刷新后，也只有面板展开、标签页可见且没有任务执行时才安排刷新。</p>
+    </section>
+
+    <section class="section" id="auth">
+      <div class="section-tag">04 / 授权</div><h2>连接自己的 App 账号</h2>
+      <p>只查看网页数据可跳过本节。App 数据、签到、阅读和 App 诊断需要授权。已有有效授权的用户升级后通常无需重复操作。</p>
+      <ol class="steps">
+        <li><strong>由当前面板发起</strong><p>进入“设置 → 连接 App 账号”，点击“1. 打开微软授权页”。未连接时，也可点击概览中的 App 签到或阅读卡片进入这里。不要使用旧教程中的固定授权链接。</p></li>
+        <li><strong>确认微软页面上的账号</strong><p>在微软页面登录并完成授权。请自行核对它是否就是想使用的 Rewards 账号。</p></li>
+        <li><strong>复制完整回调地址</strong><p>授权完成后，复制地址栏中的完整 URL。从打开授权页起 10 分钟内，粘贴到原面板的回调地址输入框。</p></li>
+        <li><strong>保存并验证</strong><p>点击“3. 保存并验证”，等待连接区域的反馈明确提示令牌已验证。完成后返回概览，手动启动任务；授权成功不会自动执行。</p></li>
+      </ol>
+      <div class="note warn"><strong>回调地址含敏感授权信息。</strong>仅粘贴到自己浏览器的脚本输入框，不发送给卖家、客服、群聊或 Issue。不要提交密码、Cookie、授权码、访问令牌或刷新令牌。</div>
+      <p>“授权地址、校验状态或有效期不匹配”通常需要从当前面板重新发起授权，并使用对应窗口的新回调地址。网页 401 与 App 授权是两条通道，网页异常不意味着要清除已有 App 授权。</p>
+    </section>
+
+    <section class="section" id="tasks">
+      <div class="section-tag">05 / 控制</div><h2>按需设置，手动启动</h2>
+      <p>四类任务默认开启，可直接在“概览”点击卡片单独执行。若需调整，进入“设置 → 任务与刷新”修改开关并保存。未保存的修改会有提示，切换页面仍保留草稿；设置页暂停空闲刷新，避免打断编辑。</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">设置 / 按钮</th><th scope="col">行为与限制</th></tr></thead><tbody>
+        <tr><td>只读模式</td><td>默认关闭，可主动开启。开启时拦截积分提交与搜索任务，保留读取和诊断。</td></tr>
+        <tr><td>网页搜索</td><td>需要可用且明确的网页进度。仅有 App 数据时，搜索按钮仍不可用；不支持手机独立 60 分任务。</td></tr>
+        <tr><td>活动</td><td>尝试当前通道可处理的项目。问答、打卡及需要页面交互的活动可能仍需在官网完成。</td></tr>
+        <tr><td>App 签到 / App 阅读</td><td>分别控制两类 App 请求，使用授权账号。未连接时点击卡片会打开连接引导。服务器返回记录不等于网页积分已经更新。</td></tr>
+        <tr><td>搜索间隔</td><td>默认 60 秒，可设 20–300 秒。控制请求频率，不保证符合服务规则或避免账号限制。</td></tr>
+        <tr><td>每分钟刷新</td><td>默认关闭。开启后只在可见且空闲的面板刷新，失败时延长间隔；手动刷新仍可用。</td></tr>
+        <tr><td>开始已选任务</td><td>按钮显示可执行项目数；按顺序执行已启用任务，跳过关闭的项目及未连接的 App 签到/阅读。不代表所有任务一定支持或完成。</td></tr>
+      </tbody></table></div>
+      <h3>暂停与停止</h3>
+      <p>实际任务执行期间，底部主按钮变为“暂停执行”，暂停后变为“继续执行”；旁边出现“停止”。刷新、保存等短操作显示“处理中…”，可以停止但不暂停。操作区固定在底部，切换到设置也能停止正在运行的任务。</p>
+      <p>停止取消后续流程；已发出的请求可能已被服务器处理，无法保证撤回。任务执行中设置被锁定。</p>
+      <p>执行时保留当前标签页。刷新、导航或离开页面会取消任务，回来后不会自动续跑。同源多个标签页通过任务锁互斥；另一个标签页忙碌时先等待它结束。</p>
+      <div class="note warn">自动搜索和活动提交可能不符合 Rewards 规则。随机等待、设备标识或“模拟真人”都不是防封保障。如果最在意账号风险，可主动开启只读，并在官方页面或 App 手动完成任务。</div>
+    </section>
+
+    <section class="section" id="backup">
+      <div class="section-tag">06 / 维护</div><h2>备份、更新与卸载</h2>
+      <h3>备份设置</h3>
+      <p>进入“设置 → 配置备份”，点击“导出配置”，复制文本框里的 JSON 保存。恢复时粘贴回文本框并点击“导入配置”。只接受合法设置字段，不包含账号或授权；导入保留配置里的模式和开关，不自动开始执行。</p>
+      <p>“任务与刷新”中的“恢复默认”会关闭只读、开启四类任务、关闭自动刷新，并保留已有 App 授权。设置备份不能迁移授权，换设备后应自行重新授权。</p>
+      <h3>更新版本</h3>
+      <p>查看更新记录后，在 Tampermonkey 原脚本条目内替换全部代码并保存，保留原条目的名称和命名空间，再刷新 cn.bing.com。不要先删除脚本，以免丢失本地设置与授权；禁用重复副本。</p>
+      <p>更新不会自动启动任务。更新完成后，可先查看任务开关和搜索间隔，再按需执行。本手册可直接通过在线地址阅读，无需在代码仓库中预览 HTML。</p>
+      <h3>停用或卸载</h3>
+      <p>临时停用可在 Tampermonkey 关闭脚本。卸载前如需清理授权，进入“设置 → 连接 App 账号 → 移除连接”，点击“清除本地授权”，再删除脚本。这不等于撤销微软端授权；如需撤销，在微软账号的应用授权管理中另外处理。</p>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-tag">07 / 排查</div><h2>遇到问题，从这里检查</h2>
+      <details open><summary>没有礼盒，或点击后打不开面板</summary><div><p>确认域名为 cn.bing.com，扩展和脚本都已启用。进入浏览器扩展管理页，开启“开发者模式 / 开发人员模式”，在 Tampermonkey 详情中检查“允许用户脚本”（若显示）和站点访问权限。禁用重复脚本后重新加载页面，也可在本脚本菜单点击“显示 Rewards 面板”。<a href="#developer-mode">查看具体设置步骤</a>。</p></div></details>
+      <details open><summary>一键安装返回 403、显示源码或没有安装页</summary><div><p>按钮需要联网，并依赖 Gitee 原始文件可访问。先确认 Tampermonkey 已安装并启用，若仍无法打开安装页，请使用脚本安装包并按<a href="#manual-install">手动安装步骤</a>复制代码。安装完成后回到 cn.bing.com 刷新页面。</p></div></details>
+      <details open><summary>签到、阅读、搜索按钮都是灰色</summary><div><p>先看卡片下方的原因：可能主动开启了只读、关闭了某个任务，或当前操作尚未结束。在设置中调整后保存。仅 App 数据可用时，网页搜索不可用，需要先恢复网页数据。没有 App 授权时签到/阅读卡片仍可点击，会引导连接。</p></div></details>
+      <details open><summary>网页接口 HTTP 401，但官网能看到积分</summary><div><p>在同一浏览器打开 Rewards 官网确认登录，返回面板点击可见的“检查网页连接”。若官网正常而接口仍失败，可能是会话兼容或接口变化。保留脱敏日志，不反复清除已有 App 授权，也不要导出 Cookie 交给他人。</p></div></details>
+      <details open><summary>授权地址、校验状态或有效期不匹配</summary><div><p>从当前面板重新点击“打开微软授权页”，在 10 分钟有效期内复制对应窗口的完整回调地址。旧链接、不同窗口的回调或过期回调可能不匹配。不要在反馈中附上该地址。</p></div></details>
+      <details open><summary>网页 1/1 已满，手机仍是 9/60</summary><div><p>它们不是同一个已经验证的进度。电脑脚本不保证完成手机 Bing 的“搜索以赚取”；当前版本该功能未实现。“检查 App 搜索（只读）”只查询线索，不执行手机任务。</p></div></details>
+      <details open><summary>请求成功、已尝试，但积分没增加</summary><div><p>HTTP 成功、活动记录或本地尝试次数不能单独证明计分。等待后查看官网实际进度；“尚未确认完成”仍是未确认状态。不要持续重复提交以追求积分增长。</p></div></details>
+      <details open><summary>遇到 HTTP 429、验证码或异常账号提示</summary><div><p>停止当前任务，遵循官网提示并检查账号状态。不要通过疯狂刷新、批量账号或其他方式绕过限制。等待间隔不能保证解除限制。</p></div></details>
+      <details open><summary>停止后为什么积分或日志还可能变化？</summary><div><p>停止会取消后续流程，但此前请求可能已经到达服务器，服务端进度也可能延迟更新。停止不提供服务器端回滚。</p></div></details>
+    </section>
+
+    <section class="section" id="support">
+      <div class="section-tag">08 / 支持</div><h2>提供足够信息，保留自己的凭据</h2>
+      <p>向维护者反馈时，可复制下面的格式填写。只提供必要的错误文字，截图前遮挡账号信息和敏感地址。</p>
+      <div class="feedback">脚本版本：1.3.0
+浏览器名称与版本：
+Tampermonkey 版本：
+页面域名：cn.bing.com
+当前模式：只读 / 已启用哪些任务
+操作步骤：
+面板错误文字（脱敏）：
+Rewards 官网是否正常显示积分：是 / 否</div>
+      <p class="small">不要填写密码、Cookie、完整授权回调、授权码或令牌。售后无需接管你的微软账号。</p>
+      <p class="small">使用与分发相关信息见 <a href="https://gitee.com/personal_work/get-microsoft-rewards/blob/main/LICENSE">LICENSE</a> 和 <a href="https://gitee.com/personal_work/get-microsoft-rewards/blob/main/NOTICE.md">NOTICE</a>。安装帮助与维护范围以双方事先约定为准。</p>
+    </section>
+    <footer class="foot"><span>浏览器 · Get Microsoft Rewards<br>使用手册 1.3.0 / 更新于 2026-12-12</span><a href="#top">返回顶部 ↑</a></footer>
+  </main>
+</div>
+<script>
+  // 仅设置安装链接与本地打印，不读取账号、不下载或执行用户脚本。
+  document.getElementById('print-button').addEventListener('click', () => window.print());
+  (() => {
+    const links = document.querySelectorAll('[data-install-script]');
+    const setInstallURL = value => links.forEach(link => {
+      link.href = value;
+      link.target = value.startsWith('https:') ? '_blank' : '_self';
+    });
+    const status = document.getElementById('install-status');
+    const configured = document.querySelector('meta[name="rewards-install-url"]').content.trim();
+    setInstallURL('#manual-install');
+    if (configured) {
+      try {
+        const url = new URL(configured);
+        if (url.protocol !== 'https:' || url.username || url.password || url.hash || !url.pathname.endsWith('.user.js')) throw new Error('Invalid installer URL');
+        setInstallURL(url.href);
+        status.textContent = '将从 ' + url.hostname + ' 打开脚本，请在 Tampermonkey 中确认安装。';
+      } catch {
+        status.textContent = '在线安装地址不可用，请使用脚本安装包并按手动安装步骤操作。';
+      }
+    } else if (location.protocol === 'file:') {
+      status.textContent = '当前未配置在线安装地址，请使用脚本安装包并按手动安装步骤操作。';
+    } else {
+      status.textContent = '当前未配置在线安装地址，请使用脚本安装包并按手动安装步骤操作。';
+    }
+  })();
+</script>
+</body>
+</html>
